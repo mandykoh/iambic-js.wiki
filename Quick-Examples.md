@@ -1,5 +1,6 @@
 * [Quick Brown Fox](#QuickBrownFox)
 * [Arithmetic Expressions](#ArithmeticExpressions)
+* [Error Handling](#ErrorHandling)
 
 ---
 
@@ -123,5 +124,41 @@ will produce an object in `result` of the following form:
       { type : 'Value', children : [ '2' ] }
     ] }
   ] }
+] }
+```
+
+## <a name="ErrorHandling"></a>Error Handling
+
+When Iambic-JS encounters a parse error, an exception will be thrown, and the `bestParse` property of the exception will contain Iambic-JS's best attempt at determining the parse tree.
+
+The following creates a simple example parser:
+
+```javascript
+parser = Iambic.compileParser(
+  "A := B C " +
+  "B := 'b' " +
+  "C := 'c'"
+);
+```
+
+### Example 1
+
+Running this:
+
+```javascript
+try {
+  parser.parse('dc');
+}
+catch (e) {
+  result = e.bestParse;
+}
+```
+
+will produce an object in `result` of the following form:
+
+```javascript
+{ type: 'A', children: [
+  { type: 'B', children: [ { missing: true, children: [ '' ] } ] },
+  { type: 'C', children: [ { lenient: true, children: [ 'd', 'c' ] } ] }
 ] }
 ```
