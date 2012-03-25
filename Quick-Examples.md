@@ -162,3 +162,5 @@ will produce an object in `result` of the following form:
   { type: 'C', children: [ { lenient: true, children: [ 'd', 'c' ] } ] }
 ] }
 ```
+
+The `missing` property indicates that a token which was expected was determined to be missing, and the `lenient` property indicates that the token found some other text before reaching the matched text (in this case, 'd' before 'c' was found).
