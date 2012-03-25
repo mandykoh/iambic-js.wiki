@@ -141,7 +141,7 @@ parser = Iambic.compileParser(
 );
 ```
 
-### Example 1
+### Example
 
 Running this:
 
@@ -163,4 +163,4 @@ will produce an object in `result` of the following form:
 ] }
 ```
 
-The `missing` property indicates that a token which was expected was determined to be missing, and the `lenient` property indicates that the token found some other text before reaching the matched text (in this case, 'd' before 'c' was found).
+The `missing` property indicates that a token which was expected was determined to be missing, and the `lenient` property indicates that the token contains some other found text before matching the expected text (in this case, 'd' before 'c' was found).
