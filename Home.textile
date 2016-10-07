@@ -1,4 +1,4 @@
 h2. Welcome to Iambic-JS!
 
-* "Grammars"://github.com/naucera/iambic-js/wiki/Grammars
-* "Quick Examples"://github.com/naucera/iambic-js/wiki/Quick-Examples
+* "Grammars"://github.com/mandykoh/iambic-js/wiki/Grammars
+* "Quick Examples"://github.com/mandykoh/iambic-js/wiki/Quick-Examples
